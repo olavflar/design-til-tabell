@@ -162,7 +162,12 @@ body {
 
 .frame--browser {
   border-radius: 1.25rem;
+  /* Stor skjerm fyller høyden på nettleservinduet, så eksempelet vokser med skjermen */
+  height: max(30rem, calc(100dvh - var(--ds-size-8)));
 }
+
+/* Bildene til Miro får høyden til innholdet */
+.miro-shot .frame { height: var(--frame-height); }
 
 .frame__statusbar {
   flex: none;
