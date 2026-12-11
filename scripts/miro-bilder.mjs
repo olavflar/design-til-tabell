@@ -1,4 +1,4 @@
-// Lager PNG-bilder av hvert eksempel i forslaget i 320, 390 og 768 px og på desktop, til Miro.
+// Lager PNG-bilder av hvert eksempel på eksempelsiden i 320, 390 og 768 px og på desktop, til Miro.
 // Kjør: npm run dev   og så i et annet vindu:   node scripts/miro-bilder.mjs
 // Krever Google Chrome. Bildene havner i miro-bilder/ (ligger ikke i Git).
 import fs from "node:fs";

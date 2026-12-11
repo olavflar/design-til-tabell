@@ -7,7 +7,7 @@ import "../artikkel/artikkel.css";
 import "../tabell/tabell.css";
 import "../liste/liste.css";
 import "../kort/kort.css";
-import "../forslag/forslag.css";
+import "../eksempler/eksempler.css";
 import "./miro.css";
 import Miro from "./Miro.jsx";
 

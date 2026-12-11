@@ -7,11 +7,11 @@ import "../artikkel/artikkel.css";
 import "../tabell/tabell.css";
 import "../liste/liste.css";
 import "../kort/kort.css";
-import "./forslag.css";
-import Forslag from "./Forslag.jsx";
+import "./eksempler.css";
+import Eksempler from "./Eksempler.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <Forslag />
+    <Eksempler />
   </StrictMode>,
 );

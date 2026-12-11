@@ -19,7 +19,7 @@ import {
 import { DownloadIcon } from "@navikt/aksel-icons";
 import { CASES, StatusTag, byNewest } from "../components/cases.jsx";
 
-/* Nye eksempler til forslaget til artikkel. Alle data er fiktive. */
+/* Eksempler som tidligere sto i forslaget til artikkel. Alle data er fiktive. */
 
 const nb = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 

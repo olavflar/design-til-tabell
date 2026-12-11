@@ -1,10 +1,10 @@
 /** Faner mellom hi-fi-sidene. Hver fane er en egen side, så dette er lenker med aria-current. */
 const PAGES = [
+  { href: "eksempler.html", label: "Eksempler til artikkelen" },
   { href: "tabell.html", label: "Tabell" },
   { href: "liste.html", label: "Liste" },
   { href: "kort.html", label: "Kort" },
   { href: "filter.html", label: "Filtrering" },
-  { href: "forslag.html", label: "Forslag til artikkel" },
 ];
 
 export default function HifiNav({ current }) {

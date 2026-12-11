@@ -13,7 +13,7 @@ const PORT = 9334;
 const WIDTH = 1440; // desktopbredde, så sidene vises slik de gjør på en vanlig skjerm
 
 const PAGES = [
-  ["forslag.html", "1-forslag-til-artikkel"],
+  ["eksempler.html", "1-eksempler-til-artikkelen"],
   ["index.html", "2-oversikt"],
   ["artikkel.html", "3-artikkel"],
   ["tabell.html", "4-tabell"],

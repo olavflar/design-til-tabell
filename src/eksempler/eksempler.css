@@ -1,0 +1,132 @@
+/* Felles for eksemplene */
+.hifi .plain { font-weight: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--ds-size-2); }
+/* Snudd tabell: smale kolonner, så to studier får plass side om side på mobil.
+   Overskriftene bryter over flere linjer, og lange ord deles med myke bindestreker i teksten. */
+.compare { min-width: 100%; }
+/* De to nedtrekkslistene står side om side, over hver sin kolonne */
+.compare-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-size-3); }
+.compare-pick .ds-select { width: 100%; }
+.scroll-area .compare :is(th, td) { white-space: normal; }
+.compare th[scope="col"] { width: 5rem; vertical-align: bottom; }
+.compare th[scope="row"] { width: 5rem; }
+
+/* Side om side: én kolonne per studie, som på sammenligningssidene til mange produktsider */
+/* Uten mellomrom mellom kolonnene, men med luft til høyre i hver, så de står rett over tabellkolonnene */
+.sbs-cols { display: grid; grid-template-columns: repeat(var(--sbs-cols), minmax(0, 1fr)); }
+.sbs-cols > * { padding-inline-end: var(--ds-size-4); min-width: 0; }
+/* Nedtrekkslistene står fast øverst */
+.sbs-pick {
+  position: sticky; top: 0; z-index: 2;
+  margin-inline: calc(var(--ds-size-4) * -1); padding: var(--ds-size-2) 0 var(--ds-size-2) var(--ds-size-4);
+  background: var(--ds-color-neutral-background-default);
+  border-bottom: 1px solid var(--ds-color-neutral-border-subtle);
+}
+.sbs-pick .ds-select { width: 100%; }
+.sbs-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-size-2); }
+.sbs-top p { margin: 0; }
+.sbs-name { font-size: var(--ds-font-size-5); font-weight: var(--ds-font-weight-semibold); line-height: 1.25; }
+.sbs-group { display: flex; flex-direction: column; gap: var(--ds-size-3); margin-top: var(--ds-size-6); }
+.sbs-group > * { margin: 0; }
+.sbs-group h4 { padding-bottom: var(--ds-size-3); border-bottom: 1px solid var(--ds-color-neutral-border-default); }
+/* Radoverskriften er bare for skjermlesere og tar nesten ingen plass. Kolonnene står under hver sin studie. */
+.sbs-table { width: calc(100% + var(--ds-size-4)); table-layout: fixed; margin-inline-start: calc(var(--ds-size-4) * -1) !important; }
+/* Med fast tabelloppsett er det første rad som bestemmer bredden på kolonnene */
+.sbs-table tr > :first-child { width: var(--ds-size-4); padding: 0; }
+.sbs-table thead th { padding: 0; height: 0; }
+/* Ingen linjer mellom radene, bare luft */
+.sbs-table :is(th, td) { border: 0; }
+.sbs-table td { color: var(--ds-color-neutral-text-default); vertical-align: top; padding: 0 var(--ds-size-4) var(--ds-size-4) 0; }
+.sbs-label { display: block; font-weight: var(--ds-font-weight-semibold); }
+.sbs-value { display: block; overflow-wrap: anywhere; }
+/* Hurtigvisning: store tall med ledeteksten under */
+.sbs-group--quick .sbs-value { font-size: var(--ds-font-size-8); font-weight: var(--ds-font-weight-semibold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sbs-group--quick .sbs-label { font-weight: var(--ds-font-weight-regular); font-size: var(--ds-font-size-2); color: var(--ds-color-neutral-text-subtle); }
+.sbs-group--quick td { padding-bottom: var(--ds-size-6); }
+
+/* Trendgraf */
+.spark { color: var(--ds-color-accent-base-default); vertical-align: middle; flex: none; }
+.spark__limit { stroke: var(--ds-color-danger-border-default); stroke-dasharray: 2 2; stroke-width: 1; }
+.trend { display: inline-flex; align-items: center; gap: var(--ds-size-2); }
+.air-table { width: 100%; }
+
+/* Avkryssing og handling for de valgte */
+.bulk { padding-bottom: 0; }
+.check-col { width: 1%; }
+.bulk__item { flex-direction: row !important; align-items: flex-start; gap: var(--ds-size-3) !important; }
+.bulk__body { flex: 1; display: flex; flex-direction: column; gap: var(--ds-size-1); }
+.bulk__body > * { margin: 0; }
+.bulk__bar {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--ds-size-3);
+  margin-inline: calc(var(--ds-size-4) * -1);
+  padding: var(--ds-size-3) var(--ds-size-4);
+  background: var(--ds-color-neutral-background-default);
+  border-top: 1px solid var(--ds-color-neutral-border-subtle);
+}
+.bulk__bar > p { margin: 0; }
+
+/* Småbilder: samme figur og skala for hver kommune */
+.multiples { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--ds-size-4); }
+.multiples > li { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-1); }
+.multiples > li > p { margin: 0; }
+.mini-chart rect { fill: var(--ds-color-accent-base-default); }
+
+.rank { display: inline-block; min-width: 1.75rem; font-variant-numeric: tabular-nums; color: var(--ds-color-neutral-text-subtle); }
+
+/* Visningene side om side når det er god plass */
+.views-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--ds-size-6); align-items: start; }
+.views-side__item { display: flex; flex-direction: column; gap: var(--ds-size-3); min-width: 0; }
+.views-side__item > * { margin: 0; }
+
+/* ---------- Nye eksempler: bare oppsett, alt annet kommer fra Designsystemet ---------- */
+
+/* Nøkkeltall: stort tall med teksten under, side om side når det er plass */
+.figures { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: var(--ds-size-4); }
+.figures > li { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-1); }
+.figures__value { font-size: var(--ds-font-size-7); font-weight: var(--ds-font-weight-semibold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.figures__label { font-size: var(--ds-font-size-3); color: var(--ds-color-neutral-text-subtle); }
+
+/* Ledetekst og verdi (dl), plassert på tre måter */
+.kv { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-1); font-size: var(--ds-font-size-3); }
+.kv > div { display: flex; gap: var(--ds-size-2); align-items: center; }
+.kv dt { color: var(--ds-color-neutral-text-subtle); display: inline-flex; align-items: center; }
+.kv dd { margin: 0; }
+.kv dd.num { text-align: start; }
+/* Til venstre: ledeteksten i en fast bredde, verdien til høyre for den */
+.kv--side > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); }
+/* Over: ledeteksten over verdien */
+.kv--over { gap: var(--ds-size-2); }
+.kv--over > div { flex-direction: column; align-items: flex-start; gap: 0; }
+/* Foran: alt på én linje som brytes ved behov */
+.kv--inline { flex-direction: row; flex-wrap: wrap; gap: var(--ds-size-1) var(--ds-size-4); }
+.kv--inline > div { gap: var(--ds-size-1); }
+
+/* Nøkkelen vist på seks måter */
+.kp-stack { display: flex; flex-direction: column; gap: var(--ds-size-8); }
+.kp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--ds-size-8) var(--ds-size-6); }
+.kp { display: flex; flex-direction: column; gap: var(--ds-size-2); min-width: 0; }
+.kp > * { margin: 0; }
+.kp-table { width: 100%; }
+/* Bare navnet på saken brytes over flere linjer. Dato, status og overskrifter står samlet. */
+.kp-table :is(th, td) { white-space: nowrap; }
+.kp-table th[scope="row"] { white-space: normal; overflow-wrap: anywhere; }
+
+/* Værvarsel: symbolet står i en fast kolonne, så temperaturene står rett under hverandre */
+.wx-row { flex-wrap: nowrap !important; align-items: center; }
+.wx-icon { flex: none; vertical-align: middle; }
+.wx-temp { min-width: 4.5rem; text-align: right; }
+
+/* Små repetisjoner: to i bredden på liten skjerm, alle på én rad på stor */
+.multiples--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.multiples--row { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.multiples > li > h4 { margin: 0; }
+.multiples__value { font-size: var(--ds-font-size-6); font-variant-numeric: tabular-nums; }
+
+/* Klikkbart: kortene står i en liste uten punkter */
+.card-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-size-3); }
+.card-list > li { margin: 0; }
+.card-list--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.card-list .ds-card > * + * { margin-top: var(--ds-size-2); }
+.click-plain { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-size-2); }
+.click-plain > * { margin: 0; }
