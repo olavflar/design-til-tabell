@@ -132,7 +132,7 @@ const scenarios = [
       "Behold (/Bruk gjerne) tabellstruktur, og gjør tabellen horisontalt rullbar hvis det trengs.",
       "Lås første kolonne slik at objektets tittel eller navn alltid er synlig mens brukeren ruller resten av dataene sidelengs.",
       "Lås kolonneoverskriftene i toppen dersom tabellen er lang vertikalt.",
-      "Gi en visuell indikator på at tabellen er utfallende og kan scrolles.",
+      "Gi en visuell indikator på at tabellen er utfallende og kan rulles.",
     ],
     variants: [
       {

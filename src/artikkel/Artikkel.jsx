@@ -269,13 +269,13 @@ export default function Artikkel() {
             "formålet primært er å sammenligne verdier på tvers av flere informasjonselementer",
             "relasjonen mellom ledetekst og innhold er viktig for å forstå informasjonen",
             "hver rad representerer samme type innhold, slik at sammenligning mellom radene gir mening",
-            "antall kolonner er begrenset, slik at tabellen kan vises innenfor tilgjengelig bredde uten horisontal scrolling eller vesentlig redusert lesbarhet",
+            "antall kolonner er begrenset, slik at tabellen kan vises innenfor tilgjengelig bredde uten horisontal rulling eller vesentlig redusert lesbarhet",
             "innholdet er kortfattet nok til at det ikke krever mye linjebryting",
             "tabellstrukturen gir mer verdi for brukeren enn alternative presentasjonsformer som liste eller kort.",
           ] }}
           bad={{ title: "Vær oppmerksom på:", items: [
             "tabeller kan bli vanskelige å bruke på små skjermer når de inneholder mange kolonner eller mye tekst",
-            "horisontal scrolling gjør sammenligning og orientering vanskeligere",
+            "horisontal rulling gjør sammenligning og orientering vanskeligere",
             "lange tekster i celler kan gi mye linjebryting og redusert lesbarhet",
             "mange kolonner kan kreve at innhold prioriteres eller presenteres på en annen måte",
             "dersom sammenligning ikke er en sentral oppgave, kan liste eller kort være bedre alternativer.",
@@ -318,7 +318,7 @@ export default function Artikkel() {
           bad={{ title: "Vær oppmerksom på:", items: [
             "kort kan bruke betydelig mer plass enn lister og tabeller",
             "sammenligning mellom oppføringer blir ofte vanskeligere",
-            "mange kort etter hverandre kan føre til mye scrolling",
+            "mange kort etter hverandre kan føre til mye rulling",
             "ulikt innhold i hvert kort kan gjøre informasjonen mindre oversiktlig.",
           ] }}
         />
@@ -535,7 +535,7 @@ export default function Artikkel() {
           </Table.Body>
         </Table>
         <Open>
-          Temaer som bør omtales: horisontal scrolling i tabell og fast kolonne, hva som skjer teknisk når presentasjonen endres
+          Temaer som bør omtales: horisontal rulling i tabell og fast kolonne, hva som skjer teknisk når presentasjonen endres
           mellom tabell og liste, og trendgrafer og piler opp og ned. Lenk til komponentdokumentasjonen i stedet for å
           duplisere den, og lenk til Uutilsynet der det er relevant.
         </Open>
