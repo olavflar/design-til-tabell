@@ -10,6 +10,18 @@
 .scroll-area .compare :is(th, td) { white-space: normal; }
 .compare th[scope="col"] { width: 5rem; vertical-align: bottom; }
 .compare th[scope="row"] { width: 5rem; }
+/* Hint om at tabellen fortsetter nedover. Står fast nederst i vinduet med en toning over. */
+.end-marker { display: block; height: 0; }
+.scroll-down {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; justify-content: center; align-items: center; gap: var(--ds-size-1);
+  margin-top: calc(var(--ds-size-3) * -1) !important;
+  padding: var(--ds-size-6) 0 var(--ds-size-2);
+  background: linear-gradient(to bottom, transparent, var(--ds-color-neutral-background-default) 55%);
+  color: var(--ds-color-accent-text-default); font-weight: 500;
+}
+.scroll-down svg { font-size: 1.25em; }
+.scroll-down[data-end="true"] { position: static; background: none; color: var(--ds-color-neutral-text-subtle); font-weight: 400; }
 
 /* Side om side: én kolonne per studie, som på sammenligningssidene til mange produktsider */
 /* Uten mellomrom mellom kolonnene, men med luft til høyre i hver, så de står rett over tabellkolonnene */

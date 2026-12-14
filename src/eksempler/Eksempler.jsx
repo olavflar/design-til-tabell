@@ -206,10 +206,10 @@ export default function Eksempler() {
           id="fa"
           smallLabel="Snudd tabell med to valgte studier, liten skjerm"
           large={<CompareStudies large />}
-          caption="På stor skjerm står hver studie på sin rad. På liten skjerm er tabellen snudd: egenskapene går nedover, og brukeren velger to studier. Bryteren skjuler egenskapene som er like."
+          caption="På stor skjerm står hver studie på sin rad. På liten skjerm er tabellen snudd: egenskapene går nedover, og brukeren velger to studier. Bryteren skjuler egenskapene som er like. Et hint står fast nederst i vinduet til hele tabellen er vist, så det er tydelig at den fortsetter nedover. Designsystemet har ingen rulleindikator, så hintet er laget med tokens."
           render={() => <CompareStudies />}
           code={[
-            { label: "Tabell", code: extract(eksSrc, "CompareStudies", "differing") },
+            { label: "Tabell", code: extract(eksSrc, "CompareStudies", "useSeenEnd", "differing") },
             { label: "CSS", code: cssBetween(css, "Snudd tabell", "Side om side") },
           ]}
         />

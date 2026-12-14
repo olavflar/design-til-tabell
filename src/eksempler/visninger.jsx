@@ -16,7 +16,7 @@ import {
   Tabs,
   Tag,
 } from "@digdir/designsystemet-react";
-import { DownloadIcon } from "@navikt/aksel-icons";
+import { ArrowDownIcon, DownloadIcon } from "@navikt/aksel-icons";
 import { CASES, StatusTag, byNewest } from "../components/cases.jsx";
 
 /* Eksempler som tidligere sto i forslaget til artikkel. Alle data er fiktive. */
@@ -85,6 +85,19 @@ const differing = (studies, rows = STUDY_ROWS) => rows.filter((r) => new Set(stu
  * Select fordi det er 7 studier å velge mellom (Select brukes fra 7 valg).
  * Bryteren skjuler egenskapene som er like, så forskjellene kommer frem.
  */
+/** Er slutten av innholdet synlig i vinduet? Hintet nederst dekker litt, så det trekkes fra. */
+function useSeenEnd() {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: "0px 0px -40px 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return { ref, seen };
+}
+
 export function CompareStudies({ large = false }) {
   const id = useId();
   const [picked, setPicked] = useState(["uib", "hvl"]);
@@ -92,6 +105,7 @@ export function CompareStudies({ large = false }) {
   const shown = large ? STUDIES : picked.map((p) => STUDIES.find((s) => s.id === p));
   const rows = onlyDiff ? differing(shown) : STUDY_ROWS;
   const pick = (i, value) => setPicked((cur) => cur.map((p, j) => (j === i ? value : p)));
+  const atEnd = useSeenEnd();
 
   return (
     <div className="frame__content hifi">
@@ -165,6 +179,16 @@ export function CompareStudies({ large = false }) {
           </Table>
         )}
       </div>
+      {/* Hintet står fast nederst i vinduet til slutten av tabellen er synlig.
+          Designsystemet har ingen rulleindikator, så dette er laget med tokens. */}
+      {!large && (
+        <>
+          <span ref={atEnd.ref} className="end-marker" />
+          <Paragraph data-size="xs" className="scroll-down" data-end={atEnd.seen} aria-hidden>
+            {atEnd.seen ? "Du har sett alle egenskapene" : <>Flere egenskaper lenger ned <ArrowDownIcon /></>}
+          </Paragraph>
+        </>
+      )}
     </div>
   );
 }
