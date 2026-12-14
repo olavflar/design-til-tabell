@@ -6,7 +6,7 @@ import { SearchableCases, DetailsList } from "../liste/Liste.jsx";
 import { Costs } from "../kort/Kort.jsx";
 import { StatTable, SmallScreen, Intro as ElbilIntro, rows as elbilRows } from "../tabell/Tabell.jsx";
 import { CompareStudies, CompareSideBySide, AirQuality, BulkCases, UnknownTask } from "../eksempler/visninger.jsx";
-import { Terms, KeyFigures, FieldPicker, Weather, PowerPrices, KeyPlacement, EmptyFields, Clickable } from "../eksempler/nye.jsx";
+import { TermsFigure, KeyFigures, FieldPicker, Weather, PowerPrices, KeyPlacement, EmptyFields, Clickable } from "../eksempler/nye.jsx";
 
 /* Ett og ett eksempel fra eksempelsiden, så de kan lenkes til og bygges inn i Miro.
    - miro.html                          oversikt med lenker til alle eksemplene
@@ -18,7 +18,7 @@ const sorted = [...CASES].sort(byNewest);
 
 /** Samme eksempler og samme rekkefølge som på eksempelsiden */
 export const EXAMPLES = {
-  begreper: { title: "Begreper: oppføring, informasjonselement og nøkkel", large: () => <Terms large />, small: () => <Terms /> },
+  begreper: { title: "Begreper: oppføring, informasjonselement og nøkkel", figure: () => <TermsFigure /> },
   nokkeltall: { title: "Nøkkeltall og kort tekst før tabellen", large: () => <KeyFigures large />, small: () => <KeyFigures /> },
   detaljer: {
     title: "Trekkspill i oppføringen",
@@ -68,6 +68,7 @@ export default function Miro() {
   const eks = EXAMPLES[key];
   if (!key) return <Overview />;
   if (!eks) return <Paragraph style={{ padding: "var(--ds-size-6)" }}>Ukjent eksempel. Se <Link href="miro.html">alle eksemplene</Link>.</Paragraph>;
+  if (eks.figure) return <Figure eks={eks} />;
   if (params.get("bredde")) return <Shot eks={eks} id={`miro-${key}`} width={Number(params.get("bredde"))} />;
   return <Live eks={eks} id={`miro-${key}`} both={params.get("visning") === "begge"} />;
 }
@@ -80,6 +81,17 @@ function Live({ eks, id, both }) {
       <h1 className="ds-sr-only">{eks.title}</h1>
       <PhoneFrame width={PHONE} height={844} label="Liten skjerm">{eks.small(`${id}-liten`)}</PhoneFrame>
       {both && <BrowserFrame width={DESKTOP} height={800} label="Stor skjerm">{eks.large(`${id}-stor`)}</BrowserFrame>}
+    </main>
+  );
+}
+
+/** Illustrasjoner har ingen enhetsramme og ser like ut i alle bredder */
+function Figure({ eks }) {
+  useEffect(() => { document.title = `${eks.title} – illustrasjon`; document.body.dataset.ferdig = "ja"; }, [eks]);
+  return (
+    <main className="miro-shot" style={{ padding: "var(--ds-size-6)", maxWidth: "60rem" }}>
+      <h1 className="ds-sr-only">{eks.title}</h1>
+      {eks.figure()}
     </main>
   );
 }

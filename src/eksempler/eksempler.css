@@ -99,24 +99,23 @@
 
 /* ---------- Nye eksempler: bare oppsett, alt annet kommer fra Designsystemet ---------- */
 
-/* Begreper: det merkede elementet får en ramme i samme farge som merkelappen, og merkelappen står over innholdet */
-[data-term] { outline: 2px solid var(--term-color); outline-offset: -2px; }
-[data-term="nokkel"] { --term-color: var(--ds-color-info-border-strong); }
-[data-term="element"] { --term-color: var(--ds-color-success-border-strong); }
-[data-term="oppforing"] { --term-color: var(--ds-color-warning-border-strong); }
-.term__tag { display: flex; width: fit-content; margin-bottom: var(--ds-size-1); }
-.terms-table td, .terms-table th { vertical-align: bottom; }
-.terms-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-size-2); }
-.terms-list > li {
-  display: flex; flex-direction: column; gap: var(--ds-size-2); padding: var(--ds-size-3);
-  border: 1px solid var(--ds-color-neutral-border-subtle); border-radius: var(--ds-border-radius-md);
-}
-.terms-list > li[data-term] { border-color: transparent; }
-.terms-list > li > * { margin: 0; }
-.terms-list dt[data-term], .terms-list dd[data-term] { display: block; padding: var(--ds-size-1); }
-.term__tag { white-space: nowrap; }
-.terms-legend { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-3); }
-.terms-legend > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-size-1); }
+/* Begreper: forklaringsillustrasjon i SVG med farger og skrift fra Designsystemet */
+.ti-figure { display: flex; flex-direction: column; gap: var(--ds-size-6); }
+.ti-figure figure { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-2); }
+.ti-figure figcaption { color: var(--ds-color-neutral-text-subtle); font-size: var(--ds-font-size-3); }
+.ti { width: 100%; max-width: 52rem; height: auto; font-family: inherit; }
+.ti__frame { fill: var(--ds-color-neutral-background-default); stroke: var(--ds-color-neutral-border-subtle); }
+.ti__rule { stroke: var(--ds-color-neutral-border-subtle); }
+.ti__rule--head { stroke: var(--ds-color-neutral-border-strong); }
+.ti__head { fill: var(--ds-color-neutral-text-default); font-size: 15px; font-weight: var(--ds-font-weight-semibold); }
+.ti__cell { fill: var(--ds-color-neutral-text-default); font-size: 15px; }
+.ti__key { fill: var(--ds-color-neutral-text-subtle); font-size: 15px; }
+.ti__mark { fill: none; stroke: var(--ds-color-accent-border-strong); stroke-width: 2; }
+.ti__line { fill: none; stroke: var(--ds-color-accent-border-strong); stroke-width: 1.5; }
+.ti__arrowhead { fill: var(--ds-color-accent-border-strong); }
+.ti__label { fill: var(--ds-color-accent-text-default); font-size: 16px; font-weight: var(--ds-font-weight-semibold); }
+.terms-legend { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-3); max-width: 45rem; }
+.terms-legend dt { font-weight: var(--ds-font-weight-semibold); }
 .terms-legend dd { margin: 0; }
 
 /* Nøkkeltall: stort tall med teksten under, side om side når det er plass */

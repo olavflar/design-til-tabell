@@ -668,86 +668,138 @@ const TERM_ROWS = [
   { by: "Tromsø", Solforhold: "Dårlig", Regnforhold: "Middels", Vind: "Mye" },
 ];
 
-/** Hvilket begrep som er merket hvor: nøkkelen i Oslo, verdien i Bergen og hele Trondheim */
-const TERMS = {
-  nokkel: { label: "Nøkkel", color: "info", text: "Navnet på en egenskap, for eksempel Solforhold. I en tabell er det kolonneoverskriften, i en liste ledeteksten." },
-  element: { label: "Informasjonselement", color: "success", text: "Én opplysning om én ting, for eksempel at Bergen har best solforhold. I en tabell er det en celle, i en liste én verdi." },
-  oppforing: { label: "Oppføring", color: "warning", text: "Alt vi vet om én ting, for eksempel Trondheim. I en tabell er det en rad, i en liste ett punkt." },
-};
+export const TERMS = [
+  ["Oppføring", "Alt vi vet om én ting, for eksempel Trondheim. I en tabell er det en rad, i en liste ett punkt."],
+  ["Informasjonselement", "Én opplysning om én ting, for eksempel at vinden i Bergen er middels. I en tabell er det en celle, i en liste én verdi."],
+  ["Nøkkel", "Navnet på en egenskap, for eksempel Solforhold. I en tabell er det kolonneoverskriften, i en liste ledeteksten."],
+];
 
-/** Merkelapp på illustrasjonen. Den er skjult for skjermlesere, fordi forklaringen under sier det samme. */
-const TermTag = ({ term }) => (
-  <Tag data-size="sm" data-color={TERMS[term].color} className="term__tag" aria-hidden>{TERMS[term].label}</Tag>
+/** Pilspiss til strekene fra merkelappene */
+const Arrowhead = ({ id }) => (
+  <defs>
+    <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path className="ti__arrowhead" d="M 0 0 L 10 5 L 0 10 z" />
+    </marker>
+  </defs>
 );
 
-/**
- * Begrepene artikkelen bruker i stedet for tabellbegreper. Samme data som tabell på stor skjerm og som liste på
- * liten, med de samme tre begrepene merket, så det er tydelig at de ikke er knyttet til tabellen.
- * Designsystemet har ingen komponent for merknader på en illustrasjon. Merkingen er en ramme i fargen til
- * merkelappen (Tag), laget med tokens.
- */
-export function Terms({ large = false }) {
-  const id = useId();
+/** Buet strek fra (x1, y1) ved merkelappen til (x2, y2) ved det den peker på, med pil i enden */
+const Arrow = ({ from: [x1, y1], to: [x2, y2], bend = 20, marker }) => {
+  const cx = (x1 + x2) / 2 + (y2 - y1 === 0 ? 0 : bend);
+  const cy = (y1 + y2) / 2 - (x2 - x1 === 0 ? 0 : bend);
+  return <path className="ti__line" d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} markerEnd={`url(#${marker})`} />;
+};
+
+/** Begrepene merket på en tabell */
+function TermsTable() {
+  const cols = [180, 290, 410, 540]; // venstre kant for By, Solforhold, Regnforhold, Vind
+  const right = 650;
+  const top = 70;
+  const h = 40;
+  const y = (i) => top + h * (i + 1); // øvre kant for rad i (0 = første by)
   return (
-    <div className="frame__content hifi">
-      <Heading level={3} data-size="sm" id={id}>Vær i byene</Heading>
-      <Paragraph data-size="sm" className="meta">Fiktive data</Paragraph>
-      {large ? (
-        <Table data-size="sm" className="terms-table">
-          <caption className="ds-sr-only">Vær i byene, én by per rad</caption>
-          <Table.Head>
-            <Table.Row>
-              <Table.HeaderCell scope="col">By</Table.HeaderCell>
-              {TERM_KEYS.map((k) => (
-                <Table.HeaderCell key={k} scope="col" data-term={k === "Solforhold" ? "nokkel" : undefined}>
-                  {k === "Solforhold" && <TermTag term="nokkel" />}{k}
-                </Table.HeaderCell>
-              ))}
-            </Table.Row>
-          </Table.Head>
-          <Table.Body>
-            {TERM_ROWS.map((r) => (
-              <Table.Row key={r.by} data-term={r.by === "Trondheim" ? "oppforing" : undefined}>
-                <Table.HeaderCell scope="row">{r.by === "Trondheim" && <TermTag term="oppforing" />}{r.by}</Table.HeaderCell>
-                {TERM_KEYS.map((k) => {
-                  const mark = r.by === "Bergen" && k === "Solforhold";
-                  return (
-                    <Table.Cell key={k} data-term={mark ? "element" : undefined}>
-                      {mark && <TermTag term="element" />}{r[k]}
-                    </Table.Cell>
-                  );
-                })}
-              </Table.Row>
-            ))}
-          </Table.Body>
-        </Table>
-      ) : (
-        <ul className="terms-list" aria-labelledby={id}>
-          {TERM_ROWS.map((r) => (
-            <li key={r.by} data-term={r.by === "Trondheim" ? "oppforing" : undefined}>
-              {r.by === "Trondheim" && <TermTag term="oppforing" />}
-              <Heading level={4} data-size="2xs">{r.by}</Heading>
-              <dl className="kv kv--over">
-                {TERM_KEYS.map((k) => {
-                  const key = r.by === "Oslo" && k === "Solforhold";
-                  const value = r.by === "Bergen" && k === "Solforhold";
-                  return (
-                    <div key={k}>
-                      <dt data-term={key ? "nokkel" : undefined}>{key && <TermTag term="nokkel" />}{k}</dt>
-                      <dd data-term={value ? "element" : undefined}>{value && <TermTag term="element" />}{r[k]}</dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            </li>
+    <svg className="ti" viewBox="0 0 860 300" role="img" aria-labelledby="ti-tabell-tittel">
+      <title id="ti-tabell-tittel">
+        Begrepene i en tabell: kolonneoverskriften Solforhold er en nøkkel, cellen med vinden i Bergen er et
+        informasjonselement, og hele raden for Trondheim er en oppføring.
+      </title>
+      <Arrowhead id="ti-pil-tabell" />
+      <rect className="ti__frame" x={cols[0]} y={top} width={right - cols[0]} height={h * 5} rx="8" />
+      {[0, 1, 2, 3].map((i) => <line key={i} className={i === 0 ? "ti__rule ti__rule--head" : "ti__rule"} x1={cols[0]} x2={right} y1={y(i)} y2={y(i)} />)}
+      {["By", ...TERM_KEYS].map((k, c) => <text key={k} className="ti__head" x={cols[c] + 14} y={top + 25}>{k}</text>)}
+      {TERM_ROWS.map((r, i) => (
+        <g key={r.by}>
+          <text className="ti__head" x={cols[0] + 14} y={y(i) + 25}>{r.by}</text>
+          {TERM_KEYS.map((k, c) => <text key={k} className="ti__cell" x={cols[c + 1] + 14} y={y(i) + 25}>{r[k]}</text>)}
+        </g>
+      ))}
+
+      {/* Nøkkel: kolonneoverskriften */}
+      <rect className="ti__mark" x={cols[1] + 4} y={top + 6} width={112} height={h - 12} rx={(h - 12) / 2} />
+      <Arrow marker="ti-pil-tabell" from={[cols[1] - 20, 22]} to={[cols[1] + 40, top + 4]} />
+      <text className="ti__label" x={cols[1] - 26} y={27} textAnchor="end">Nøkkel</text>
+
+      {/* Informasjonselement: én celle */}
+      <rect className="ti__mark" x={cols[3] + 4} y={y(1) + 6} width={84} height={h - 12} rx={(h - 12) / 2} />
+      <Arrow marker="ti-pil-tabell" from={[right + 30, y(1) - 30]} to={[cols[3] + 92, y(1) + 16]} />
+      <text className="ti__label" x={right + 36} y={y(1) - 25}>Informasjonselement</text>
+
+      {/* Oppføring: hele raden */}
+      <rect className="ti__mark" x={cols[0] - 6} y={y(2) + 2} width={right - cols[0] + 12} height={h - 4} rx="14" />
+      <Arrow marker="ti-pil-tabell" from={[110, y(2) + 60]} to={[cols[0] - 10, y(2) + 24]} />
+      <text className="ti__label" x={104} y={y(2) + 65} textAnchor="end">Oppføring</text>
+    </svg>
+  );
+}
+
+/** De samme begrepene merket på en liste, slik den kan se ut på mobil */
+function TermsList() {
+  const left = 180;
+  const width = 280;
+  const cardH = 112;
+  const gap = 12;
+  const top = 10;
+  const cardY = (i) => top + i * (cardH + gap);
+  const rows = TERM_ROWS.slice(0, 3);
+  return (
+    <svg className="ti" viewBox="0 0 860 380" role="img" aria-labelledby="ti-liste-tittel">
+      <title id="ti-liste-tittel">
+        Begrepene i en liste: ledeteksten Solforhold er en nøkkel, verdien for vinden i Bergen er et
+        informasjonselement, og hele punktet for Trondheim er en oppføring.
+      </title>
+      <Arrowhead id="ti-pil-liste" />
+      {rows.map((r, i) => (
+        <g key={r.by}>
+          <rect className="ti__frame" x={left} y={cardY(i)} width={width} height={cardH} rx="8" />
+          <text className="ti__head" x={left + 16} y={cardY(i) + 26}>{r.by}</text>
+          {TERM_KEYS.map((k, j) => (
+            <g key={k}>
+              <text className="ti__key" x={left + 16} y={cardY(i) + 52 + j * 22}>{k}</text>
+              <text className="ti__cell" x={left + 140} y={cardY(i) + 52 + j * 22}>{r[k]}</text>
+            </g>
           ))}
-        </ul>
-      )}
+        </g>
+      ))}
+
+      {/* Nøkkel: ledeteksten i det første punktet */}
+      <rect className="ti__mark" x={left + 8} y={cardY(0) + 36} width={100} height={22} rx="11" />
+      <Arrow marker="ti-pil-liste" from={[110, cardY(0) + 20]} to={[left + 4, cardY(0) + 44]} />
+      <text className="ti__label" x={104} y={cardY(0) + 25} textAnchor="end">Nøkkel</text>
+
+      {/* Informasjonselement: én verdi */}
+      <rect className="ti__mark" x={left + 132} y={cardY(1) + 80} width={80} height={22} rx="11" />
+      <Arrow marker="ti-pil-liste" from={[left + width + 30, cardY(1) + 40]} to={[left + 216, cardY(1) + 88]} />
+      <text className="ti__label" x={left + width + 36} y={cardY(1) + 45}>Informasjonselement</text>
+
+      {/* Oppføring: hele punktet */}
+      <rect className="ti__mark" x={left - 6} y={cardY(2) - 6} width={width + 12} height={cardH + 12} rx="14" />
+      <Arrow marker="ti-pil-liste" from={[110, cardY(2) + cardH / 2 + 30]} to={[left - 10, cardY(2) + cardH / 2]} />
+      <text className="ti__label" x={104} y={cardY(2) + cardH / 2 + 35} textAnchor="end">Oppføring</text>
+    </svg>
+  );
+}
+
+/**
+ * Forklaringsillustrasjon: begrepene artikkelen bruker i stedet for tabellbegreper, vist på en tabell og på en
+ * liste. Tegningen er SVG med farger og skrift fra Designsystemet. Designsystemet har ingen komponent for
+ * forklarende illustrasjoner.
+ */
+export function TermsFigure() {
+  return (
+    <div className="ti-figure">
+      <figure>
+        <TermsTable />
+        <figcaption>I en tabell</figcaption>
+      </figure>
+      <figure>
+        <TermsList />
+        <figcaption>I en liste</figcaption>
+      </figure>
       <dl className="terms-legend">
-        {Object.entries(TERMS).map(([key, t]) => (
-          <div key={key}>
-            <dt><Tag data-size="sm" data-color={t.color}>{t.label}</Tag></dt>
-            <dd>{t.text}</dd>
+        {TERMS.map(([term, text]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
           </div>
         ))}
       </dl>
