@@ -726,8 +726,8 @@ function TermsTable() {
 
       {/* Oppføring: hele raden */}
       <rect className="ti__mark" x={cols[0] - 6} y={y(2) + 2} width={right - cols[0] + 12} height={h - 4} rx="14" />
-      <Arrow marker="ti-pil-tabell" from={[110, y(2) + 60]} to={[cols[0] - 10, y(2) + 24]} />
-      <text className="ti__label" x={104} y={y(2) + 65} textAnchor="end">Oppføring</text>
+      <Arrow marker="ti-pil-tabell" bend={0} from={[110, y(2) + 20]} to={[cols[0] - 10, y(2) + 20]} />
+      <text className="ti__label" x={104} y={y(2) + 25} textAnchor="end">Oppføring</text>
     </svg>
   );
 }
@@ -773,8 +773,8 @@ function TermsList() {
 
       {/* Oppføring: hele punktet */}
       <rect className="ti__mark" x={left - 6} y={cardY(2) - 6} width={width + 12} height={cardH + 12} rx="14" />
-      <Arrow marker="ti-pil-liste" from={[110, cardY(2) + cardH / 2 + 30]} to={[left - 10, cardY(2) + cardH / 2]} />
-      <text className="ti__label" x={104} y={cardY(2) + cardH / 2 + 35} textAnchor="end">Oppføring</text>
+      <Arrow marker="ti-pil-liste" bend={0} from={[110, cardY(2) + cardH / 2]} to={[left - 10, cardY(2) + cardH / 2]} />
+      <text className="ti__label" x={104} y={cardY(2) + cardH / 2 + 5} textAnchor="end">Oppføring</text>
     </svg>
   );
 }
