@@ -545,7 +545,7 @@ export function EmptyFields({ large = false }) {
             <List.Item key={d.id}>
               <Heading level={4} data-size="2xs">{d.name}</Heading>
               <Paragraph data-size="sm" className="subtle">{d.office}</Paragraph>
-              <dl className="kv kv--side">
+              <dl className="kv kv--over">
                 {DOC_FIELDS.filter((f) => mode !== "skjul" || d[f.key] != null).map((f) => (
                   <div key={f.key}>
                     <dt>{f.label}</dt>
@@ -652,6 +652,105 @@ export function Clickable({ large = false }) {
         {DOCS.map((d) => <List.Item key={d.id}>{item(d)}</List.Item>)}
       </List.Unordered>
       <Paragraph role="status" data-size="sm">{message}</Paragraph>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Begreper: oppføring, informasjonselement og nøkkel                          */
+/* -------------------------------------------------------------------------- */
+
+const TERM_KEYS = ["Solforhold", "Regnforhold", "Vind"];
+const TERM_ROWS = [
+  { by: "Oslo", Solforhold: "Bra", Regnforhold: "Bra", Vind: "Lite" },
+  { by: "Bergen", Solforhold: "Best", Regnforhold: "Dårlig", Vind: "Middels" },
+  { by: "Trondheim", Solforhold: "Bra", Regnforhold: "Bra", Vind: "Middels" },
+  { by: "Tromsø", Solforhold: "Dårlig", Regnforhold: "Middels", Vind: "Mye" },
+];
+
+/** Hvilket begrep som er merket hvor: nøkkelen i Oslo, verdien i Bergen og hele Trondheim */
+const TERMS = {
+  nokkel: { label: "Nøkkel", color: "info", text: "Navnet på en egenskap, for eksempel Solforhold. I en tabell er det kolonneoverskriften, i en liste ledeteksten." },
+  element: { label: "Informasjonselement", color: "success", text: "Én opplysning om én ting, for eksempel at Bergen har best solforhold. I en tabell er det en celle, i en liste én verdi." },
+  oppforing: { label: "Oppføring", color: "warning", text: "Alt vi vet om én ting, for eksempel Trondheim. I en tabell er det en rad, i en liste ett punkt." },
+};
+
+/** Merkelapp på illustrasjonen. Den er skjult for skjermlesere, fordi forklaringen under sier det samme. */
+const TermTag = ({ term }) => (
+  <Tag data-size="sm" data-color={TERMS[term].color} className="term__tag" aria-hidden>{TERMS[term].label}</Tag>
+);
+
+/**
+ * Begrepene artikkelen bruker i stedet for tabellbegreper. Samme data som tabell på stor skjerm og som liste på
+ * liten, med de samme tre begrepene merket, så det er tydelig at de ikke er knyttet til tabellen.
+ * Designsystemet har ingen komponent for merknader på en illustrasjon. Merkingen er en ramme i fargen til
+ * merkelappen (Tag), laget med tokens.
+ */
+export function Terms({ large = false }) {
+  const id = useId();
+  return (
+    <div className="frame__content hifi">
+      <Heading level={3} data-size="sm" id={id}>Vær i byene</Heading>
+      <Paragraph data-size="sm" className="meta">Fiktive data</Paragraph>
+      {large ? (
+        <Table data-size="sm" className="terms-table">
+          <caption className="ds-sr-only">Vær i byene, én by per rad</caption>
+          <Table.Head>
+            <Table.Row>
+              <Table.HeaderCell scope="col">By</Table.HeaderCell>
+              {TERM_KEYS.map((k) => (
+                <Table.HeaderCell key={k} scope="col" data-term={k === "Solforhold" ? "nokkel" : undefined}>
+                  {k === "Solforhold" && <TermTag term="nokkel" />}{k}
+                </Table.HeaderCell>
+              ))}
+            </Table.Row>
+          </Table.Head>
+          <Table.Body>
+            {TERM_ROWS.map((r) => (
+              <Table.Row key={r.by} data-term={r.by === "Trondheim" ? "oppforing" : undefined}>
+                <Table.HeaderCell scope="row">{r.by === "Trondheim" && <TermTag term="oppforing" />}{r.by}</Table.HeaderCell>
+                {TERM_KEYS.map((k) => {
+                  const mark = r.by === "Bergen" && k === "Solforhold";
+                  return (
+                    <Table.Cell key={k} data-term={mark ? "element" : undefined}>
+                      {mark && <TermTag term="element" />}{r[k]}
+                    </Table.Cell>
+                  );
+                })}
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table>
+      ) : (
+        <ul className="terms-list" aria-labelledby={id}>
+          {TERM_ROWS.map((r) => (
+            <li key={r.by} data-term={r.by === "Trondheim" ? "oppforing" : undefined}>
+              {r.by === "Trondheim" && <TermTag term="oppforing" />}
+              <Heading level={4} data-size="2xs">{r.by}</Heading>
+              <dl className="kv kv--over">
+                {TERM_KEYS.map((k) => {
+                  const key = r.by === "Oslo" && k === "Solforhold";
+                  const value = r.by === "Bergen" && k === "Solforhold";
+                  return (
+                    <div key={k}>
+                      <dt data-term={key ? "nokkel" : undefined}>{key && <TermTag term="nokkel" />}{k}</dt>
+                      <dd data-term={value ? "element" : undefined}>{value && <TermTag term="element" />}{r[k]}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </li>
+          ))}
+        </ul>
+      )}
+      <dl className="terms-legend">
+        {Object.entries(TERMS).map(([key, t]) => (
+          <div key={key}>
+            <dt><Tag data-size="sm" data-color={t.color}>{t.label}</Tag></dt>
+            <dd>{t.text}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

@@ -99,6 +99,26 @@
 
 /* ---------- Nye eksempler: bare oppsett, alt annet kommer fra Designsystemet ---------- */
 
+/* Begreper: det merkede elementet får en ramme i samme farge som merkelappen, og merkelappen står over innholdet */
+[data-term] { outline: 2px solid var(--term-color); outline-offset: -2px; }
+[data-term="nokkel"] { --term-color: var(--ds-color-info-border-strong); }
+[data-term="element"] { --term-color: var(--ds-color-success-border-strong); }
+[data-term="oppforing"] { --term-color: var(--ds-color-warning-border-strong); }
+.term__tag { display: flex; width: fit-content; margin-bottom: var(--ds-size-1); }
+.terms-table td, .terms-table th { vertical-align: bottom; }
+.terms-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-size-2); }
+.terms-list > li {
+  display: flex; flex-direction: column; gap: var(--ds-size-2); padding: var(--ds-size-3);
+  border: 1px solid var(--ds-color-neutral-border-subtle); border-radius: var(--ds-border-radius-md);
+}
+.terms-list > li[data-term] { border-color: transparent; }
+.terms-list > li > * { margin: 0; }
+.terms-list dt[data-term], .terms-list dd[data-term] { display: block; padding: var(--ds-size-1); }
+.term__tag { white-space: nowrap; }
+.terms-legend { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-3); }
+.terms-legend > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-size-1); }
+.terms-legend dd { margin: 0; }
+
 /* Nøkkeltall: stort tall med teksten under, side om side når det er plass */
 .figures { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: var(--ds-size-4); }
 .figures > li { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-1); }

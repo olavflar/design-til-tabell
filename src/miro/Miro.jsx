@@ -6,7 +6,7 @@ import { SearchableCases, DetailsList } from "../liste/Liste.jsx";
 import { Costs } from "../kort/Kort.jsx";
 import { StatTable, SmallScreen, Intro as ElbilIntro, rows as elbilRows } from "../tabell/Tabell.jsx";
 import { CompareStudies, CompareSideBySide, AirQuality, BulkCases, UnknownTask } from "../eksempler/visninger.jsx";
-import { KeyFigures, FieldPicker, Weather, PowerPrices, KeyPlacement, EmptyFields, Clickable } from "../eksempler/nye.jsx";
+import { Terms, KeyFigures, FieldPicker, Weather, PowerPrices, KeyPlacement, EmptyFields, Clickable } from "../eksempler/nye.jsx";
 
 /* Ett og ett eksempel fra eksempelsiden, så de kan lenkes til og bygges inn i Miro.
    - miro.html                          oversikt med lenker til alle eksemplene
@@ -18,6 +18,7 @@ const sorted = [...CASES].sort(byNewest);
 
 /** Samme eksempler og samme rekkefølge som på eksempelsiden */
 export const EXAMPLES = {
+  begreper: { title: "Begreper: oppføring, informasjonselement og nøkkel", large: () => <Terms large />, small: () => <Terms /> },
   nokkeltall: { title: "Nøkkeltall og kort tekst før tabellen", large: () => <KeyFigures large />, small: () => <KeyFigures /> },
   detaljer: {
     title: "Trekkspill i oppføringen",

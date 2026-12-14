@@ -6,7 +6,7 @@ import { SearchableCases, DetailsList } from "../liste/Liste.jsx";
 import { Costs } from "../kort/Kort.jsx";
 import { StatTable, SmallScreen, Intro as ElbilIntro, rows as elbilRows } from "../tabell/Tabell.jsx";
 import { CompareStudies, CompareSideBySide, AirQuality, BulkCases, UnknownTask } from "./visninger.jsx";
-import { KeyFigures, FieldPicker, Weather, PowerPrices, KeyPlacement, EmptyFields, Clickable } from "./nye.jsx";
+import { Terms, KeyFigures, FieldPicker, Weather, PowerPrices, KeyPlacement, EmptyFields, Clickable } from "./nye.jsx";
 import listeSrc from "../liste/Liste.jsx?raw";
 import listeCss from "../liste/liste.css?raw";
 import kortSrc from "../kort/Kort.jsx?raw";
@@ -33,6 +33,7 @@ const H3 = ({ id, isNew, children }) => (
 );
 
 const SECTIONS = [
+  ["begreper", "Begreper"],
   ["design", "Design og opplevelse"],
   ["samtidig", "Hva trenger brukeren å se samtidig?"],
   ["karakter", "Presenter dataene ut fra hva slags data det er"],
@@ -66,6 +67,27 @@ export default function Eksempler() {
           </List.Unordered>
         </nav>
       </header>
+
+      {/* ------------------------------------------------------------------ */}
+      <section aria-labelledby="begreper">
+        <Heading level={2} data-size="md" id="begreper">Begreper</Heading>
+        <Paragraph>
+          Artikkelen: I en database ligger alltid ting i en tabell. I denne artikkelen bruker vi ikke tabellbegreper, men
+          dette er det vi mener.
+        </Paragraph>
+        <H3 isNew>Oppføring, informasjonselement og nøkkel</H3>
+        <Example
+          id="begreper-eks"
+          smallLabel="Begrepene vist på en liste, liten skjerm"
+          large={<Terms large />}
+          caption="De samme dataene som tabell og som liste, med de tre begrepene merket. En oppføring er en rad i tabellen og et kort i listen. Et informasjonselement er en celle eller én verdi. Nøkkelen er kolonneoverskriften eller ledeteksten over verdien. Designsystemet har ingen komponent for merknader på en illustrasjon, så merkingen er en ramme i fargen til merkelappen."
+          render={() => <Terms />}
+          code={[
+            { label: "Visning", code: extract(nyeSrc, "Terms", "TermTag") },
+            { label: "CSS", code: cssBetween(css, "Begreper", "Nøkkeltall") },
+          ]}
+        />
+      </section>
 
       {/* ------------------------------------------------------------------ */}
       <section aria-labelledby="design">
