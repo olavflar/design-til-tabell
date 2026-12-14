@@ -15,6 +15,7 @@ export default defineConfig({
         kort: "kort.html",
         eksempler: "eksempler.html",
         filter: "filter.html",
+        miro: "miro.html",
       },
     },
   },

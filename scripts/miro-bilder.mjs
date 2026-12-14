@@ -11,15 +11,22 @@ const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 9333;
 
 const EXAMPLES = [
-  ["ukjent", "Forberedelser – ferdige visninger og alle data"],
-  ["finne", "Finne én oppføring"],
-  ["fa", "Sammenligne noen få alternativer"],
-  ["fa-side", "Sammenligne noen få alternativer – side om side"],
-  ["mange", "Sammenligne mange oppføringer"],
-  ["detaljer", "Detaljer bare av og til"],
-  ["avvik", "Oppdage mønstre og avvik"],
-  ["endre", "Endre oppføringer – én om gangen"],
-  ["flere", "Endre oppføringer – flere samtidig"],
+  ["nokkeltall", "Nøkkeltall og kort tekst før tabellen"],
+  ["detaljer", "Trekkspill i oppføringen"],
+  ["hurtigvalg", "Hurtigvalg for hvilke opplysninger som vises"],
+  ["avvik", "Trendgraf"],
+  ["symboler", "Piktogrammer og symboler"],
+  ["repetisjoner", "Små repetisjoner"],
+  ["mange", "Tabell som ruller sideveis"],
+  ["fa", "Snudd tabell med to valgte alternativer"],
+  ["nokkelen", "Nøkkelen vist på seks måter"],
+  ["tomme", "Tomme felter"],
+  ["klikk", "Fire måter å gjøre en oppføring klikkbar"],
+  ["endre", "Endre oppføringer én om gangen"],
+  ["flere", "Endre flere oppføringer samtidig"],
+  ["finne", "Finne en spesifikk oppføring blant flere"],
+  ["fa-side", "Sammenligne et mindre utvalg med flere egenskaper"],
+  ["ukjent", "Dele data uten å vite hva de skal brukes til"],
 ];
 const WIDTHS = [[320, "mobil-320"], [390, "mobil-390"], [768, "nettbrett-768"], [1280, "desktop-1280"]];
 
