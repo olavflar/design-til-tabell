@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Heading, Link, Paragraph, Table } from "@digdir/designsystemet-react";
+import { TableIllustration, ListIllustration, CardIllustration } from "../eksempler/passer.jsx";
 import { BrowserFrame, PhoneFrame } from "../components/DeviceFrame.jsx";
 import { CASES, byNewest, Intro, CaseTable, Small } from "../components/cases.jsx";
 import { SearchableCases, DetailsList } from "../liste/Liste.jsx";
@@ -19,6 +20,9 @@ const sorted = [...CASES].sort(byNewest);
 /** Samme eksempler og samme rekkefølge som på eksempelsiden */
 export const EXAMPLES = {
   begreper: { title: "Begreper: oppføring, informasjonselement og nøkkel", figure: () => <TermsFigure /> },
+  "tabell-illustrasjon": { title: "Hva passer best: tabell (illustrasjon)", figure: () => <div className="ti-figure"><TableIllustration /></div> },
+  "liste-illustrasjon": { title: "Hva passer best: liste (illustrasjon)", figure: () => <div className="ti-figure"><ListIllustration /></div> },
+  "kort-illustrasjon": { title: "Hva passer best: kort (illustrasjon)", figure: () => <div className="ti-figure"><CardIllustration /></div> },
   nokkeltall: { title: "Nøkkeltall og kort tekst før tabellen", large: () => <KeyFigures large />, small: () => <KeyFigures /> },
   detaljer: {
     title: "Trekkspill i oppføringen",

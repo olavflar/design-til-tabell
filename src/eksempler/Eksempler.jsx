@@ -1,7 +1,7 @@
 import { Heading, Link, List, Paragraph, Tag } from "@digdir/designsystemet-react";
 import HifiNav from "../components/HifiNav.jsx";
 import { CASES, byNewest, Example, Small } from "../components/cases.jsx";
-import { extract, cssBetween } from "../components/CodeExample.jsx";
+import CodeExample, { extract, cssBetween } from "../components/CodeExample.jsx";
 import { SearchableCases, DetailsList } from "../liste/Liste.jsx";
 import { Costs } from "../kort/Kort.jsx";
 import { StatTable, SmallScreen, Intro as ElbilIntro, rows as elbilRows } from "../tabell/Tabell.jsx";
@@ -15,6 +15,8 @@ import tabellSrc from "../tabell/Tabell.jsx?raw";
 import tabellCss from "../tabell/tabell.css?raw";
 import eksSrc from "./visninger.jsx?raw";
 import nyeSrc from "./nye.jsx?raw";
+import passerSrc from "./passer.jsx?raw";
+import { FORMS, TableIllustration, ListIllustration, CardIllustration } from "./passer.jsx";
 import css from "./eksempler.css?raw";
 
 /* Alle eksemplene til artikkelen «Strukturerte data på små skjermer», i samme
@@ -32,8 +34,29 @@ const H3 = ({ id, isNew, children }) => (
   </Heading>
 );
 
+/** Når visningen passer, og anbefalingene, fra artikkelen */
+const FormText = ({ form }) => {
+  const f = FORMS[form];
+  return (
+    <>
+      <H3 id={`passer-${form}-tittel`}>{f.title}</H3>
+      <div className="passer-text">
+        <div>
+          <Heading level={4} data-size="2xs">{f.title} kan være greit når …</Heading>
+          <List.Unordered>{f.when.map((t) => <List.Item key={t}>{t}</List.Item>)}</List.Unordered>
+        </div>
+        <div>
+          <Heading level={4} data-size="2xs">Anbefalinger</Heading>
+          <List.Unordered>{f.recs.map((t) => <List.Item key={t}>{t}</List.Item>)}</List.Unordered>
+        </div>
+      </div>
+    </>
+  );
+};
+
 const SECTIONS = [
   ["begreper", "Begreper"],
+  ["passer", "Hva passer best til hva"],
   ["design", "Design og opplevelse"],
   ["samtidig", "Hva trenger brukeren å se samtidig?"],
   ["karakter", "Presenter dataene ut fra hva slags data det er"],
@@ -81,6 +104,71 @@ export default function Eksempler() {
           { label: "Illustrasjon", code: extract(nyeSrc, "TermsFigure", "TermsTable", "TermsList", "Arrow", "Arrowhead") },
           { label: "CSS", code: cssBetween(css, "Begreper", "Nøkkeltall") },
         ]} />
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
+      <section aria-labelledby="passer">
+        <Heading level={2} data-size="md" id="passer">Hva passer best til hva</Heading>
+        <Paragraph>
+          Tabell, liste og kort kan ofte vise de samme dataene. Hver visning har tekst fra artikkelen, en illustrasjon
+          av anbefalingene og et eksempel på stor og liten skjerm.
+        </Paragraph>
+
+        <FormText form="tabell" />
+        <figure className="ti-figure">
+          <TableIllustration />
+          <figcaption>Illustrasjon: anbefalingene for tabell på liten skjerm</figcaption>
+        </figure>
+        <Example
+          id="passer-tabell"
+          smallLabel="Tabell med fast første kolonne og overskriftsrad, liten skjerm"
+          large={
+            <div className="frame__content hifi">
+              <ElbilIntro id="passer-tabell-stor" />
+              <StatTable data={elbilRows} captionId="passer-tabell-stor" />
+            </div>
+          }
+          caption="Tallene skal sammenlignes på tvers av fylker og år, så tabell passer. Første kolonne og overskriftsraden står fast, og resten ruller sideveis. Tallene er høyrejustert."
+          render={(id) => <SmallScreen id={id} />}
+          code={[
+            { label: "Illustrasjon", code: extract(passerSrc, "TableIllustration") },
+            { label: "Tabell", code: extract(tabellSrc, "StatTable", "ScrollArea") },
+          ]}
+        />
+
+        <FormText form="liste" />
+        <figure className="ti-figure">
+          <ListIllustration />
+          <figcaption>Illustrasjon: anbefalingene for liste på liten skjerm</figcaption>
+        </figure>
+        <Example
+          id="passer-liste"
+          smallLabel="Liste med tydelig tittel og ekspander, liten skjerm"
+          large={<Small id="passer-liste-stor"><DetailsList items={sorted} labelledBy="passer-liste-stor" /></Small>}
+          caption="Brukeren leser én sak av gangen og trenger ikke sammenligne, så liste passer. Den ser nesten lik ut på stor og liten skjerm. Tittelen er tydelig, med få opplysninger under, og resten ligger i en ekspander (Details)."
+          render={(id) => <Small id={id}><DetailsList items={sorted} labelledBy={id} /></Small>}
+          code={[
+            { label: "Illustrasjon", code: extract(passerSrc, "ListIllustration") },
+            { label: "Liste", code: extract(listeSrc, "DetailsList") },
+          ]}
+        />
+
+        <FormText form="kort" />
+        <figure className="ti-figure">
+          <CardIllustration />
+          <figcaption>Illustrasjon: anbefalingene for kort på liten skjerm</figcaption>
+        </figure>
+        <Example
+          id="passer-kort"
+          smallLabel="Kort med handlinger, liten skjerm"
+          large={<Costs large />}
+          caption="Hver kostnad har flere opplysninger og egne handlinger, så kort passer på liten skjerm. Tittel, beløp og handlinger står på samme sted i alle kortene. På stor skjerm er det en tabell, fordi det er plass til å sammenligne."
+          render={() => <Costs />}
+          code={[
+            { label: "Illustrasjon", code: extract(passerSrc, "CardIllustration") },
+            { label: "Kort", code: extract(kortSrc, "CostCards", "Costs") },
+          ]}
+        />
       </section>
 
       {/* ------------------------------------------------------------------ */}

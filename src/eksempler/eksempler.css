@@ -114,6 +114,24 @@
 .ti__line { fill: none; stroke: var(--ds-color-accent-border-strong); stroke-width: 1.5; }
 .ti__arrowhead { fill: var(--ds-color-accent-border-strong); }
 .ti__label { fill: var(--ds-color-accent-text-default); font-size: 16px; font-weight: var(--ds-font-weight-semibold); }
+.ti__fixed { fill: var(--ds-color-neutral-background-tinted); }
+.ti__detail { fill: var(--ds-color-neutral-background-tinted); }
+.ti__fade-start { stop-color: var(--ds-color-neutral-background-default); stop-opacity: 0; }
+.ti__fade-end { stop-color: var(--ds-color-neutral-background-default); stop-opacity: 1; }
+.ti__field { fill: var(--ds-color-neutral-background-default); stroke: var(--ds-color-neutral-border-default); }
+.ti__chip { fill: var(--ds-color-neutral-background-default); stroke: var(--ds-color-neutral-border-default); }
+.ti__chip--on { fill: var(--ds-color-accent-base-default); stroke: var(--ds-color-accent-base-default); }
+.ti__chip-text--on { fill: var(--ds-color-accent-base-contrast-default); font-size: 15px; }
+.ti__title { fill: var(--ds-color-neutral-text-default); font-size: 17px; font-weight: var(--ds-font-weight-semibold); }
+.ti__card { fill: var(--ds-color-neutral-background-default); stroke: var(--ds-color-neutral-border-subtle); }
+.ti__status { fill: var(--ds-color-success-surface-tinted); }
+.ti__status-text { fill: var(--ds-color-success-text-default); font-size: 14px; }
+.ti__link { fill: var(--ds-color-accent-text-subtle); font-size: 15px; text-decoration: underline; }
+.ti__button { fill: none; stroke: var(--ds-color-accent-border-strong); }
+.ti__button-text { fill: var(--ds-color-accent-text-subtle); font-size: 14px; font-weight: var(--ds-font-weight-medium); }
+.passer-text { display: grid; gap: var(--ds-size-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.passer-text > div { display: flex; flex-direction: column; gap: var(--ds-size-2); }
+.passer-text > div > * { margin: 0; }
 .terms-legend { margin: 0; display: flex; flex-direction: column; gap: var(--ds-size-3); max-width: 45rem; }
 .terms-legend dt { font-weight: var(--ds-font-weight-semibold); }
 .terms-legend dd { margin: 0; }

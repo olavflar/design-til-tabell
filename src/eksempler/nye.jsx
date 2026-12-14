@@ -675,7 +675,7 @@ export const TERMS = [
 ];
 
 /** Pilspiss til strekene fra merkelappene */
-const Arrowhead = ({ id }) => (
+export const Arrowhead = ({ id }) => (
   <defs>
     <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path className="ti__arrowhead" d="M 0 0 L 10 5 L 0 10 z" />
@@ -684,7 +684,7 @@ const Arrowhead = ({ id }) => (
 );
 
 /** Buet strek fra (x1, y1) ved merkelappen til (x2, y2) ved det den peker på, med pil i enden */
-const Arrow = ({ from: [x1, y1], to: [x2, y2], bend = 20, marker }) => {
+export const Arrow = ({ from: [x1, y1], to: [x2, y2], bend = 20, marker }) => {
   const cx = (x1 + x2) / 2 + (y2 - y1 === 0 ? 0 : bend);
   const cy = (y1 + y2) / 2 - (x2 - x1 === 0 ? 0 : bend);
   return <path className="ti__line" d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} markerEnd={`url(#${marker})`} />;

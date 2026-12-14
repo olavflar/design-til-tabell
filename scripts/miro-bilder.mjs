@@ -12,6 +12,9 @@ const PORT = 9333;
 
 const EXAMPLES = [
   ["begreper", "Begreper: oppføring, informasjonselement og nøkkel"],
+  ["tabell-illustrasjon", "Hva passer best: tabell"],
+  ["liste-illustrasjon", "Hva passer best: liste"],
+  ["kort-illustrasjon", "Hva passer best: kort"],
   ["nokkeltall", "Nøkkeltall og kort tekst før tabellen"],
   ["detaljer", "Trekkspill i oppføringen"],
   ["hurtigvalg", "Hurtigvalg for hvilke opplysninger som vises"],
