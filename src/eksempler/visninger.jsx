@@ -237,7 +237,7 @@ export function CompareSideBySide({ large = false }) {
   /** Én gruppe som tabell. quick gir store tall med ledeteksten under. */
   const group = (title, rows, quick = false) => (
     <section key={title} className={`sbs-group${quick ? " sbs-group--quick" : ""}`} aria-labelledby={`${id}-${title}`}>
-      <Heading level={4} data-size="xs" id={`${id}-${title}`}>{title}</Heading>
+      <Heading level={4} data-size="2xs" id={`${id}-${title}`}>{title}</Heading>
       <Table data-size="sm" className="sbs-table">
         <caption className="ds-sr-only">{title}</caption>
         <Table.Head>

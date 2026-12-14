@@ -42,7 +42,8 @@
 .sbs-pick .ds-select { width: 100%; }
 .sbs-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-size-2); }
 .sbs-top p { margin: 0; }
-.sbs-name { font-size: var(--ds-font-size-5); font-weight: var(--ds-font-weight-semibold); line-height: 1.25; }
+.sbs-top .meta { font-size: var(--ds-font-size-2); }
+.sbs-name { font-size: var(--ds-font-size-4); font-weight: var(--ds-font-weight-semibold); line-height: 1.25; }
 .sbs-group { display: flex; flex-direction: column; gap: var(--ds-size-3); margin-top: var(--ds-size-6); }
 .sbs-group > * { margin: 0; }
 .sbs-group h4 { padding-bottom: var(--ds-size-3); border-bottom: 1px solid var(--ds-color-neutral-border-default); }
@@ -57,7 +58,7 @@
 .sbs-label { display: block; font-weight: var(--ds-font-weight-semibold); }
 .sbs-value { display: block; overflow-wrap: anywhere; }
 /* Hurtigvisning: store tall med ledeteksten under */
-.sbs-group--quick .sbs-value { font-size: var(--ds-font-size-8); font-weight: var(--ds-font-weight-semibold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sbs-group--quick .sbs-value { font-size: var(--ds-font-size-6); font-weight: var(--ds-font-weight-semibold); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .sbs-group--quick .sbs-label { font-weight: var(--ds-font-weight-regular); font-size: var(--ds-font-size-2); color: var(--ds-color-neutral-text-subtle); }
 .sbs-group--quick td { padding-bottom: var(--ds-size-6); }
 
