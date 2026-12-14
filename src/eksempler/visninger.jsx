@@ -3,6 +3,7 @@ import {
   Button,
   Checkbox,
   Chip,
+  Dropdown,
   Field,
   Fieldset,
   Heading,
@@ -16,7 +17,7 @@ import {
   Tabs,
   Tag,
 } from "@digdir/designsystemet-react";
-import { ArrowDownIcon, DownloadIcon } from "@navikt/aksel-icons";
+import { ArrowDownIcon, CheckmarkIcon, ChevronDownIcon, DownloadIcon } from "@navikt/aksel-icons";
 import { CASES, StatusTag, byNewest } from "../components/cases.jsx";
 
 /* Eksempler som tidligere sto i forslaget til artikkel. Alle data er fiktive. */
@@ -29,13 +30,13 @@ const nb = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1, minimumFra
 
 /* \u00AD er myke bindestreker, så lange ord deles riktig når kolonnene er smale på mobil */
 const STUDIES = [
-  { id: "uib", name: "Infor\u00ADmatikk, Bergen", points: 180, grade: 52.3, places: 120, language: "Norsk", practice: "Nei", start: "August", firstGrade: 50.1, practiceText: "—", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
-  { id: "uio", name: "Infor\u00ADmatikk, Oslo", points: 180, grade: 54.1, places: 200, language: "Norsk", practice: "Nei", start: "August", firstGrade: 52.8, practiceText: "—", exchange: "5. eller 6. semester", duration: "3 år", deadline: "15. april" },
-  { id: "ntnu", name: "Infor\u00ADmatikk, Trondheim", points: 180, grade: 53.0, places: 150, language: "Norsk og engelsk", practice: "Nei", start: "August", firstGrade: 51.4, practiceText: "—", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
-  { id: "uit", name: "Infor\u00ADmatikk, Tromsø", points: 180, grade: 41.2, places: 60, language: "Norsk", practice: "Nei", start: "August", firstGrade: 38.9, practiceText: "—", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
-  { id: "hvl", name: "Data\u00ADingeniør, Bergen", points: 180, grade: 47.8, places: 90, language: "Norsk", practice: "Ja", start: "August", firstGrade: 45.0, practiceText: "10 uker i bedrift", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
-  { id: "oslomet", name: "Data\u00ADingeniør, Oslo", points: 180, grade: 50.9, places: 140, language: "Norsk", practice: "Ja", start: "August", firstGrade: 48.7, practiceText: "8 uker i bedrift", exchange: "—", duration: "3 år", deadline: "15. april" },
-  { id: "uia", name: "Data\u00ADingeniør, Grimstad", points: 180, grade: 44.6, places: 80, language: "Norsk", practice: "Ja", start: "August", firstGrade: 42.3, practiceText: "10 uker i bedrift", exchange: "4. semester", duration: "3 år", deadline: "15. april" },
+  { id: "uib", name: "In\u00ADfor\u00ADma\u00ADtikk, Bergen", points: 180, grade: 52.3, places: 120, language: "Norsk", practice: "Nei", start: "August", firstGrade: 50.1, practiceText: "—", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
+  { id: "uio", name: "In\u00ADfor\u00ADma\u00ADtikk, Oslo", points: 180, grade: 54.1, places: 200, language: "Norsk", practice: "Nei", start: "August", firstGrade: 52.8, practiceText: "—", exchange: "5. eller 6. semester", duration: "3 år", deadline: "15. april" },
+  { id: "ntnu", name: "In\u00ADfor\u00ADma\u00ADtikk, Trond\u00ADheim", points: 180, grade: 53.0, places: 150, language: "Norsk og engelsk", practice: "Nei", start: "August", firstGrade: 51.4, practiceText: "—", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
+  { id: "uit", name: "In\u00ADfor\u00ADma\u00ADtikk, Tromsø", points: 180, grade: 41.2, places: 60, language: "Norsk", practice: "Nei", start: "August", firstGrade: 38.9, practiceText: "—", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
+  { id: "hvl", name: "Data\u00ADinge\u00ADniør, Bergen", points: 180, grade: 47.8, places: 90, language: "Norsk", practice: "Ja", start: "August", firstGrade: 45.0, practiceText: "10 uker i bedrift", exchange: "5. semester", duration: "3 år", deadline: "15. april" },
+  { id: "oslomet", name: "Data\u00ADinge\u00ADniør, Oslo", points: 180, grade: 50.9, places: 140, language: "Norsk", practice: "Ja", start: "August", firstGrade: 48.7, practiceText: "8 uker i bedrift", exchange: "—", duration: "3 år", deadline: "15. april" },
+  { id: "uia", name: "Data\u00ADinge\u00ADniør, Grim\u00ADstad", points: 180, grade: 44.6, places: 80, language: "Norsk", practice: "Ja", start: "August", firstGrade: 42.3, practiceText: "10 uker i bedrift", exchange: "4. semester", duration: "3 år", deadline: "15. april" },
 ];
 
 const STUDY_ROWS = [
@@ -98,6 +99,34 @@ function useSeenEnd() {
   return { ref, seen };
 }
 
+/** Knapp med navnet på studiet som åpner en liste over de andre studiene */
+function StudyPicker({ n, current, onPick }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
+  return (
+    <Dropdown.TriggerContext>
+      <Dropdown.Trigger ref={trigger} variant="secondary" data-size="sm" className="study-picker" onClick={() => setOpen(!open)}>
+        <span><span className="ds-sr-only">Studie {n}: </span>{current.name}</span>
+        <ChevronDownIcon aria-hidden />
+      </Dropdown.Trigger>
+      <Dropdown open={open} onClose={() => setOpen(false)} placement="bottom-start" data-size="sm">
+        <Dropdown.Heading>Velg studie {n}</Dropdown.Heading>
+        <Dropdown.List>
+          {STUDIES.map((o) => (
+            <Dropdown.Item key={o.id}>
+              <Dropdown.Button aria-current={o.id === current.id || undefined}
+                onClick={() => { onPick(o.id); setOpen(false); trigger.current?.focus(); }}>
+                {o.name.replaceAll("\u00AD", "")}
+                {o.id === current.id && <CheckmarkIcon aria-hidden />}
+              </Dropdown.Button>
+            </Dropdown.Item>
+          ))}
+        </Dropdown.List>
+      </Dropdown>
+    </Dropdown.TriggerContext>
+  );
+}
+
 export function CompareStudies({ large = false }) {
   const id = useId();
   const [picked, setPicked] = useState(["uib", "hvl"]);
@@ -113,20 +142,6 @@ export function CompareStudies({ large = false }) {
       <Paragraph data-size="sm" className="meta">
         Bachelorstudier i informatikk og data. <Tag data-size="sm" data-color="warning">Fiktive tall</Tag>
       </Paragraph>
-      {!large && (
-        <div className="compare-pick">
-          {["Studie 1", "Studie 2"].map((label, i) => (
-            <Field key={label} data-size="sm">
-              <Label>{label}</Label>
-              <Select value={picked[i]} onChange={(e) => pick(i, e.target.value)}>
-                {STUDIES.map((s) => (
-                  <Select.Option key={s.id} value={s.id}>{s.name.replaceAll("\u00AD", "")}</Select.Option>
-                ))}
-              </Select>
-            </Field>
-          ))}
-        </div>
-      )}
       <Switch data-size="sm" label="Vis bare det som er forskjellig" checked={onlyDiff}
         onChange={(e) => setOnlyDiff(e.target.checked)} />
       <Paragraph role="status" data-size="sm" className="meta">
@@ -160,9 +175,13 @@ export function CompareStudies({ large = false }) {
             <caption className="ds-sr-only">Sammenligning av to studier, én egenskap per rad</caption>
             <Table.Head>
               <Table.Row>
-                <Table.HeaderCell scope="col">Egenskap</Table.HeaderCell>
+                <Table.HeaderCell scope="col">{"Egen\u00ADskap"}</Table.HeaderCell>
+                {/* Valget står i selve kolonneoverskriften, så det er tydelig at kolonnen kan byttes.
+                    Dropdown i stedet for Select, fordi navnet må kunne bryte over flere linjer i en smal kolonne. */}
                 {shown.map((s, i) => (
-                  <Table.HeaderCell key={i} scope="col">{s.name}</Table.HeaderCell>
+                  <Table.HeaderCell key={i} scope="col">
+                    <StudyPicker n={i + 1} current={s} onPick={(value) => pick(i, value)} />
+                  </Table.HeaderCell>
                 ))}
               </Table.Row>
             </Table.Head>

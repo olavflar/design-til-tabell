@@ -3,13 +3,18 @@
 .chips { display: flex; flex-wrap: wrap; gap: var(--ds-size-2); }
 /* Snudd tabell: smale kolonner, så to studier får plass side om side på mobil.
    Overskriftene bryter over flere linjer, og lange ord deles med myke bindestreker i teksten. */
-.compare { min-width: 100%; }
-/* De to nedtrekkslistene står side om side, over hver sin kolonne */
-.compare-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-size-3); }
-.compare-pick .ds-select { width: 100%; }
+/* Nedtrekkslistene står i kolonneoverskriftene. Tabellen er like bred som skjermen, så begge alltid synes. */
+.scroll-area .compare { width: 100%; min-width: 0; table-layout: fixed; }
+/* Knappen fyller kolonnen, og navnet bryter over flere linjer. Lite luft, så navnet får mest mulig plass. */
+.compare thead th:not(:first-child) { padding-inline: var(--ds-size-1); vertical-align: bottom; }
+.study-picker {
+  width: 100%; justify-content: space-between; gap: var(--ds-size-1);
+  text-align: start; white-space: normal; padding-inline: var(--ds-size-1);
+}
+.study-picker > span { min-width: 0; overflow-wrap: anywhere; }
+.study-picker svg { flex-shrink: 0; }
 .scroll-area .compare :is(th, td) { white-space: normal; }
-.compare th[scope="col"] { width: 5rem; vertical-align: bottom; }
-.compare th[scope="row"] { width: 5rem; }
+.compare th[scope="col"]:first-child { box-sizing: border-box; width: 5rem; vertical-align: bottom; }
 /* Hint om at tabellen fortsetter nedover. Står fast nederst i vinduet med en toning over. */
 .end-marker { display: block; height: 0; }
 .scroll-down {
